@@ -269,12 +269,22 @@ export const RegisterScreen: React.FC = () => {
                   color="#13357B"
                 />
               </TouchableOpacity>
-              <Text className="flex-1 text-xs leading-5 text-slate-600">
+              <Text className="text-xs leading-5 text-slate-600">
                 I agree to the{" "}
               </Text>
-              <TouchableOpacity onPress={() => navigation.navigate("Legal")}>
+              <TouchableOpacity
+                onPress={() => navigation.navigate("PrivacyPolicy")}
+              >
                 <Text className="text-xs font-bold leading-5 text-primary">
-                  Privacy Policy and Terms of Service
+                  Privacy Policy
+                </Text>
+              </TouchableOpacity>
+              <Text className="text-xs leading-5 text-slate-600"> and </Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate("TermsOfService")}
+              >
+                <Text className="text-xs font-bold leading-5 text-primary">
+                  Terms of Service
                 </Text>
               </TouchableOpacity>
             </View>

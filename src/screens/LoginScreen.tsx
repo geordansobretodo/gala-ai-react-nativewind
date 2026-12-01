@@ -237,6 +237,25 @@ export const LoginScreen: React.FC = () => {
                   <Ionicons name="logo-google" size={22} color="#FFFFFF" />
                 </TouchableOpacity>
               </View>
+              <Text className="mt-3 text-center text-xs leading-5 text-slate-500">
+                Google sign-in uses your basic account identity to authenticate
+                you.{" "}
+                <Text
+                  accessibilityRole="link"
+                  onPress={() => navigation.navigate("PrivacyPolicy")}
+                  className="font-bold text-primary"
+                >
+                  Privacy Policy
+                </Text>
+                {" · "}
+                <Text
+                  accessibilityRole="link"
+                  onPress={() => navigation.navigate("TermsOfService")}
+                  className="font-bold text-primary"
+                >
+                  Terms of Service
+                </Text>
+              </Text>
             </View>
 
             <View className="mt-6 flex-row justify-center gap-1">

@@ -237,19 +237,35 @@ export const ProfileScreen: React.FC = () => {
         <View className="mb-4 rounded-2xl bg-white p-5 shadow-sm">
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-4">
-              <TouchableOpacity
-                disabled={avatarUploading}
-                onPress={handlePickAvatar}
-              >
-                <Image
-                  source={
-                    user.avatar_url
-                      ? { uri: user.avatar_url }
-                      : require("../../assets/images/default.jpg")
-                  }
-                  className="h-16 w-16 rounded-full border-2 border-primary"
-                />
-                <View className="absolute -bottom-1 -right-1 rounded-full bg-primary p-1">
+              <View style={{ width: 64, height: 64, position: "relative" }}>
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel="Change profile photo"
+                  disabled={avatarUploading}
+                  onPress={handlePickAvatar}
+                  style={{
+                    width: 64,
+                    height: 64,
+                    overflow: "hidden",
+                    borderRadius: 32,
+                    borderWidth: 2,
+                    borderColor: "#13357B",
+                  }}
+                >
+                  <Image
+                    source={
+                      user.avatar_url
+                        ? { uri: user.avatar_url }
+                        : require("../../assets/images/default.jpg")
+                    }
+                    resizeMode="cover"
+                    style={{ width: "100%", height: "100%" }}
+                  />
+                </TouchableOpacity>
+                <View
+                  pointerEvents="none"
+                  className="absolute -bottom-1 -right-1 rounded-full bg-primary p-1"
+                >
                   {avatarUploading ? (
                     <Ionicons
                       name="hourglass-outline"
@@ -260,7 +276,7 @@ export const ProfileScreen: React.FC = () => {
                     <Ionicons name="camera" size={12} color="#FFFFFF" />
                   )}
                 </View>
-              </TouchableOpacity>
+              </View>
               <View>
                 <Text className="text-lg font-bold text-ink">
                   {user.username}
@@ -357,14 +373,22 @@ export const ProfileScreen: React.FC = () => {
           )}
         </View>
 
-        <TouchableOpacity
-          onPress={() => navigation.navigate("Legal")}
-          className="mb-8 items-center rounded-xl border border-slate-200 bg-white px-5 py-3"
-        >
-          <Text className="text-xs font-bold text-primary">
-            Privacy Policy & Terms of Service
-          </Text>
-        </TouchableOpacity>
+        <View className="mb-8 flex-row justify-center gap-5 rounded-xl border border-slate-200 bg-white px-5 py-3">
+          <TouchableOpacity
+            onPress={() => navigation.navigate("PrivacyPolicy")}
+          >
+            <Text className="text-xs font-bold text-primary">
+              Privacy Policy
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("TermsOfService")}
+          >
+            <Text className="text-xs font-bold text-primary">
+              Terms of Service
+            </Text>
+          </TouchableOpacity>
+        </View>
         </PageContainer>
       </ScrollView>
 

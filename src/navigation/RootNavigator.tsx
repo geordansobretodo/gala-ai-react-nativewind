@@ -1,5 +1,9 @@
 import React from "react";
-import { NavigationContainer } from "@react-navigation/native";
+import {
+  LinkingOptions,
+  NavigationContainer,
+  NavigatorScreenParams,
+} from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
@@ -10,8 +14,23 @@ import { LoginScreen } from "../screens/LoginScreen";
 import { RegisterScreen } from "../screens/RegisterScreen";
 import { LegalScreen } from "../screens/LegalScreen";
 
-const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
+type MainTabParamList = {
+  Home: undefined;
+  Planner: { preselectedProvince?: string } | undefined;
+  Profile: undefined;
+};
+
+type RootStackParamList = {
+  MainTabs: NavigatorScreenParams<MainTabParamList> | undefined;
+  Login: undefined;
+  Register: undefined;
+  Legal: undefined;
+  PrivacyPolicy: { initialTab?: "privacy" };
+  TermsOfService: { initialTab?: "terms" };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const MainTabs: React.FC = () => {
   return (
@@ -53,13 +72,43 @@ const MainTabs: React.FC = () => {
 };
 
 export const RootNavigator: React.FC = () => {
+  const linking: LinkingOptions<RootStackParamList> = {
+    prefixes: [],
+    config: {
+      screens: {
+        MainTabs: {
+          screens: {
+            Home: "",
+            Planner: "planner",
+            Profile: "profile",
+          },
+        },
+        Login: "login",
+        Register: "register",
+        Legal: "legal",
+        PrivacyPolicy: "privacy-policy",
+        TermsOfService: "terms-of-service",
+      },
+    },
+  };
+
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="MainTabs" component={MainTabs} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
         <Stack.Screen name="Legal" component={LegalScreen} />
+        <Stack.Screen
+          name="PrivacyPolicy"
+          component={LegalScreen}
+          initialParams={{ initialTab: "privacy" }}
+        />
+        <Stack.Screen
+          name="TermsOfService"
+          component={LegalScreen}
+          initialParams={{ initialTab: "terms" }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

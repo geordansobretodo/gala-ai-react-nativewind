@@ -7,9 +7,19 @@ import { PageContainer } from "../components/PageContainer";
 
 type LegalTab = "privacy" | "terms";
 
-export const LegalScreen: React.FC = () => {
+interface LegalScreenProps {
+  route?: {
+    params?: {
+      initialTab?: LegalTab;
+    };
+  };
+}
+
+export const LegalScreen: React.FC<LegalScreenProps> = ({ route }) => {
   const navigation = useNavigation<any>();
-  const [activeTab, setActiveTab] = useState<LegalTab>("privacy");
+  const [activeTab, setActiveTab] = useState<LegalTab>(
+    route?.params?.initialTab ?? "privacy"
+  );
 
   return (
     <SafeAreaView className="flex-1 bg-surface" edges={["top"]}>
@@ -74,8 +84,8 @@ export const LegalScreen: React.FC = () => {
                   <LegalParagraph>
                     We collect the account information you provide, including
                     your name, email address, mobile number, gender, birth date,
-                    password, profile photo, and any address information
-                    returned by your account provider. We also process trip
+                    and profile photo. For Google Sign-In, we receive your
+                    verified email address and display name. We also process trip
                     inputs such as destination, dates, group size, place
                     category, and budget, plus places you choose to save.
                   </LegalParagraph>
@@ -94,16 +104,32 @@ export const LegalScreen: React.FC = () => {
 
                 <LegalSection title="3. Google Sign-In and Device Access">
                   <LegalParagraph>
-                    If you choose Google Sign-In, Google provides the identity
-                    information needed to authenticate you. You control that
-                    sign-in through your Google account. Profile-photo upload
-                    requests access to device photos only after permission is
-                    granted. You may decline photo access and continue using
-                    the app.
+                    If you choose Google Sign-In, GALA.ai requests basic Google
+                    identity information for sign-in, including your verified
+                    email address and display name. The app sends Google's
+                    sign-in ID token to our API, which validates it with Google.
+                    We do not retain that ID token or request access to your
+                    Google Drive, contacts, Gmail, or other Google data. You
+                    control sign-in through your Google account and can revoke
+                    GALA.ai's access in your Google Account settings.
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="4. Storage and Security">
+                <LegalSection title="4. Google User Data Use">
+                  <LegalParagraph>
+                    Google user data is used only to authenticate you, create
+                    or access your GALA.ai account, display your account
+                    identity, and protect the service from abuse. We do not
+                    sell Google user data, use it for advertising, or use it to
+                    train or improve generalized AI or machine-learning models.
+                    We do not disclose it except to service providers needed to
+                    operate sign-in and the app, when you direct us to, or when
+                    required by law. Service providers may process it only to
+                    provide those services and must protect it.
+                  </LegalParagraph>
+                </LegalSection>
+
+                <LegalSection title="5. Storage and Security">
                   <LegalParagraph>
                     Authentication tokens are stored in secure device storage
                     on supported mobile platforms and in browser local storage
@@ -114,7 +140,7 @@ export const LegalScreen: React.FC = () => {
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="5. Sharing and Service Providers">
+                <LegalSection title="6. Sharing and Service Providers">
                   <LegalParagraph>
                     We share information only to provide the service, comply
                     with law, protect users or the service, or with your
@@ -125,7 +151,7 @@ export const LegalScreen: React.FC = () => {
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="6. Retention and Your Choices">
+                <LegalSection title="7. Retention and Your Choices">
                   <LegalParagraph>
                     We retain information while your account is active or as
                     needed for legitimate operational, legal, security, or
@@ -137,7 +163,7 @@ export const LegalScreen: React.FC = () => {
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="7. Cookies and Similar Technologies">
+                <LegalSection title="8. Cookies and Similar Technologies">
                   <LegalParagraph>
                     GALA.ai does not intentionally use advertising cookies.
                     Authentication state may use browser local storage or secure
@@ -146,7 +172,7 @@ export const LegalScreen: React.FC = () => {
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="8. Children and Regional Rights">
+                <LegalSection title="9. Children and Regional Rights">
                   <LegalParagraph>
                     The service is not directed to children under 13. Where
                     applicable, you may have rights to access, correct,
@@ -156,13 +182,22 @@ export const LegalScreen: React.FC = () => {
                   </LegalParagraph>
                 </LegalSection>
 
-                <LegalSection title="9. Policy Updates">
+                <LegalSection title="10. Policy Updates">
                   <LegalParagraph>
                     We may update this policy to reflect service or legal
                     changes. Material changes will be identified with a revised
                     effective date and, when appropriate, additional notice.
                     Continued use after the effective date means you accept the
                     updated policy.
+                  </LegalParagraph>
+                </LegalSection>
+
+                <LegalSection title="11. Contact">
+                  <LegalParagraph>
+                    GALA.ai is operated by George Daniel D. Sobretodo in the
+                    Philippines. For privacy questions or requests to access,
+                    correct, or delete your account data, email
+                    bc.georgedaniel.sobretodo@cvsu.edu.ph.
                   </LegalParagraph>
                 </LegalSection>
               </View>
@@ -249,9 +284,17 @@ export const LegalScreen: React.FC = () => {
                   <LegalParagraph>
                     We may update these terms and may offer a new effective
                     date. Continued use after the effective date constitutes
-                    acceptance of the revised terms. Governing law should be
-                    established by GALA.ai for the jurisdiction in which the
-                    service operator is registered.
+                    acceptance of the revised terms. These terms are governed
+                    by the laws of the Philippines, subject to mandatory
+                    consumer protections in your place of residence.
+                  </LegalParagraph>
+                </LegalSection>
+                <LegalSection title="10. Contact">
+                  <LegalParagraph>
+                    GALA.ai is operated by George Daniel D. Sobretodo in the
+                    Philippines. Contact
+                    bc.georgedaniel.sobretodo@cvsu.edu.ph for questions about
+                    these terms.
                   </LegalParagraph>
                 </LegalSection>
               </View>
