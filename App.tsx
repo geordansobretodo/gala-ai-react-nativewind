@@ -1,17 +1,17 @@
-import "./global.css";
-import React from "react";
-import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { AuthProvider } from "./src/context/AuthContext";
-import { RootNavigator } from "./src/navigation/RootNavigator";
+import './global.css';
+
+import { StatusBar } from 'expo-status-bar';
+import { Text, View } from 'react-native';
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <AuthProvider>
-        <StatusBar style="light" backgroundColor="#13357B" />
-        <RootNavigator />
-      </AuthProvider>
-    </SafeAreaProvider>
+    <View className="flex-1 items-center justify-center bg-slate-950 px-6">
+      <Text className="text-3xl font-bold text-white">Welcome</Text>
+      <Text className="mt-3 text-center text-base text-slate-300">
+        Expo and NativeWind are ready.
+      </Text>
+      <StatusBar style="light" />
+    </View>
   );
+
 }

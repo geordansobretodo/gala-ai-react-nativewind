@@ -1,31 +1,26 @@
 {
   "expo": {
-    "name": "GALA.ai",
-    "slug": "gala-ai-mobile",
+    "name": "frontend",
+    "slug": "frontend",
     "version": "1.0.0",
-    "scheme": "gala-ai",
     "orientation": "portrait",
-    "icon": "./assets/images/logo1.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/logo1.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#13357B"
-    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/logo1.png",
-        "backgroundColor": "#13357B"
-      }
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
     },
-    "plugins": [
-      "@react-native-community/datetimepicker",
-      "expo-web-browser",
-      "expo-font"
-    ]
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    }
   }
 }
