@@ -27,10 +27,21 @@ import {
 
 type Stage = "wizard" | "itinerary" | "recommendations";
 
+function budgetFromPreference(budgetRange?: string | null): string {
+  if (!budgetRange) return "";
+  const lower = budgetRange.toLowerCase();
+  if (lower.includes("under")) return "4000";
+  if (lower.includes("mid-range")) return "10000";
+  if (lower.includes("comfort")) return "20000";
+  if (lower.includes("luxury")) return "35000";
+  return "";
+}
+
 export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
   const navigation = useNavigation<any>();
-  const { isDemoMode } = useAuth();
+  const { user, isDemoMode } = useAuth();
   const initialProvince = route?.params?.preselectedProvince || "";
+  const prefs = user?.travel_preferences;
 
   const [stage, setStage] = useState<Stage>("wizard");
   const [step, setStep] = useState<number>(1);
@@ -75,15 +86,30 @@ export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
               })
             );
           });
+          const preferredProvince = prefs?.preferred_provinces?.find((prov) =>
+            opts.provinces.includes(prov)
+          );
+          const preferredCompanion =
+            prefs?.preferred_companion &&
+            opts.counts.includes(prefs.preferred_companion)
+              ? prefs.preferred_companion
+              : "";
+          const preferredPlaceType = prefs?.preferred_place_types?.find((type) =>
+            opts.places.includes(type)
+          );
+          const preferredBudget = budgetFromPreference(prefs?.budget_range);
+
           return {
             ...prev,
             province:
               matchingProvince ||
               (opts.provinces.includes(candidateProvince)
                 ? candidateProvince
-                : opts.provinces[0] || ""),
-            total_guest: prev.total_guest || opts.counts[0] || "",
-            place: prev.place || opts.places[0] || "",
+                : preferredProvince || opts.provinces[0] || ""),
+            total_guest:
+              prev.total_guest || preferredCompanion || opts.counts[0] || "",
+            place: prev.place || preferredPlaceType || opts.places[0] || "",
+            budget: prev.budget || preferredBudget,
           };
         });
       })
@@ -98,7 +124,13 @@ export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
     return () => {
       mounted = false;
     };
-  }, [initialProvince]);
+  }, [
+    initialProvince,
+    prefs?.budget_range,
+    prefs?.preferred_companion,
+    prefs?.preferred_place_types,
+    prefs?.preferred_provinces,
+  ]);
 
   const [itineraryData, setItineraryData] = useState<ItineraryResponse | null>(
     null
@@ -299,6 +331,41 @@ export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
                 className="h-full rounded-full bg-primary"
               />
             </View>
+
+            {prefs ? (
+              <View className="mt-3 flex-row items-center justify-between gap-2 rounded-xl bg-auth-surface px-3 py-2">
+                <Text className="flex-1 text-xs text-slate-700" numberOfLines={2}>
+                  <Text className="font-bold text-primary">Your Themes: </Text>
+                  {prefs.preferred_themes?.join(", ") || "Custom"}
+                  {prefs.travel_pace ? ` • ${prefs.travel_pace}` : ""}
+                </Text>
+                <TouchableOpacity
+                  onPress={() =>
+                    navigation.navigate("PreferencesOnboarding", {
+                      mode: "edit",
+                    })
+                  }
+                >
+                  <Text className="text-xs font-bold text-primary">Edit</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              user && (
+                <TouchableOpacity
+                  onPress={() =>
+                    navigation.navigate("PreferencesOnboarding", {
+                      mode: "edit",
+                    })
+                  }
+                  className="mt-3 flex-row items-center justify-between rounded-xl border border-blue-200 bg-auth-surface px-3 py-2"
+                >
+                  <Text className="flex-1 text-xs font-medium text-primary">
+                    Set your preferred places & themes to personalize trip plans
+                  </Text>
+                  <Ionicons name="chevron-forward" size={16} color="#13357B" />
+                </TouchableOpacity>
+              )
+            )}
           </View>
 
           {/* Step 1: Province */}

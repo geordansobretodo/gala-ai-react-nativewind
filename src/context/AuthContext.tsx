@@ -11,9 +11,9 @@ interface AuthContextValue {
   user: User | null;
   isLoading: boolean;
   isDemoMode: boolean;
-  signIn: (payload: LoginPayload) => Promise<void>;
-  signInWithGoogle: (idToken: string) => Promise<void>;
-  signUp: (payload: RegisterPayload) => Promise<void>;
+  signIn: (payload: LoginPayload) => Promise<User>;
+  signInWithGoogle: (idToken: string) => Promise<User>;
+  signUp: (payload: RegisterPayload) => Promise<User>;
   signInDemo: () => void;
   signOut: () => Promise<void>;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
@@ -57,27 +57,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     restoreSession();
   }, []);
 
-  const signIn = async (payload: LoginPayload) => {
+  const signIn = async (payload: LoginPayload): Promise<User> => {
     const res = await authApi.login(payload);
     await saveAuthToken(res.token);
     setIsDemoMode(false);
     setUser(res.user);
+    return res.user;
   };
 
-  const signInWithGoogle = async (idToken: string) => {
+  const signInWithGoogle = async (idToken: string): Promise<User> => {
     const res = await authApi.loginWithGoogle(idToken);
     await saveAuthToken(res.token);
     setIsDemoMode(false);
     setUser(res.user);
+    return res.user;
   };
 
-  const signUp = async (payload: RegisterPayload) => {
+  const signUp = async (payload: RegisterPayload): Promise<User> => {
     const res = await authApi.register(payload);
     if (res.token) {
       await saveAuthToken(res.token);
       setIsDemoMode(false);
       setUser(res.user);
     }
+    return res.user;
   };
 
   const signInDemo = () => {

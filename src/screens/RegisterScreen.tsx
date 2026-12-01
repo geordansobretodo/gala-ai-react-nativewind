@@ -86,7 +86,7 @@ export const RegisterScreen: React.FC = () => {
 
     setSubmitting(true);
     try {
-      await signUp({
+      const newUser = await signUp({
         username: username.trim(),
         gender,
         birthdate: birthdate.trim(),
@@ -94,7 +94,19 @@ export const RegisterScreen: React.FC = () => {
         phone: `+63${phone.trim()}`,
         password,
       });
-      navigation.navigate("MainTabs");
+      if (newUser?.needs_preferences_onboarding !== false) {
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: "PreferencesOnboarding",
+              params: { mode: "onboarding" },
+            },
+          ],
+        });
+      } else {
+        navigation.navigate("MainTabs");
+      }
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||

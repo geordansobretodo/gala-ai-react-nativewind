@@ -230,6 +230,84 @@ export const HomeScreen: React.FC = () => {
           </View>
         )}
 
+        {/* Personalized Travel Preferences Section */}
+        {user && (
+          <View className="px-4 pt-5">
+            {user.travel_preferences ? (
+              <View className="rounded-2xl bg-white p-4 shadow-sm">
+                <View className="mb-2 flex-row items-center justify-between">
+                  <Text className="text-xs font-bold uppercase tracking-wider text-primary">
+                    Tailored For You
+                  </Text>
+                  <TouchableOpacity
+                    onPress={() =>
+                      navigation.navigate("PreferencesOnboarding", {
+                        mode: "edit",
+                      })
+                    }
+                  >
+                    <Text className="text-xs font-bold text-primary">
+                      Edit Preferences
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                {!!user.travel_preferences.preferred_themes?.length && (
+                  <Text className="mb-2.5 text-xs text-slate-600">
+                    Themes:{" "}
+                    <Text className="font-semibold text-ink">
+                      {user.travel_preferences.preferred_themes.join(" • ")}
+                    </Text>
+                  </Text>
+                )}
+
+                {!!user.travel_preferences.preferred_provinces?.length && (
+                  <View className="flex-row flex-wrap gap-2">
+                    {user.travel_preferences.preferred_provinces.map(
+                      (prov) => (
+                        <TouchableOpacity
+                          key={prov}
+                          onPress={() => handlePlanTrip(prov)}
+                          className="flex-row items-center gap-1 rounded-full bg-auth-surface px-3 py-1.5"
+                        >
+                          <Ionicons
+                            name="compass-outline"
+                            size={13}
+                            color="#13357B"
+                          />
+                          <Text className="text-xs font-semibold text-primary">
+                            Plan {prov}
+                          </Text>
+                        </TouchableOpacity>
+                      )
+                    )}
+                  </View>
+                )}
+              </View>
+            ) : (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("PreferencesOnboarding", { mode: "edit" })
+                }
+                className="flex-row items-center justify-between rounded-2xl border border-blue-200 bg-auth-surface p-4"
+              >
+                <View className="flex-1 pr-3">
+                  <Text className="text-sm font-bold text-ink">
+                    Tell us your travel vibe
+                  </Text>
+                  <Text className="mt-0.5 text-xs text-slate-600">
+                    Pick your preferred places and themes for personalized trip
+                    plans.
+                  </Text>
+                </View>
+                <View className="rounded-full bg-primary px-3.5 py-2">
+                  <Text className="text-xs font-bold text-white">Set Up</Text>
+                </View>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+
         {/* Trending Places in the Philippines */}
         <View className="px-4 py-6">
           <View className="mb-4 items-center">

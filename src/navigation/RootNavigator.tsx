@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   LinkingOptions,
   NavigationContainer,
   NavigatorScreenParams,
+  createNavigationContainerRef,
 } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
@@ -13,6 +14,8 @@ import { ProfileScreen } from "../screens/ProfileScreen";
 import { LoginScreen } from "../screens/LoginScreen";
 import { RegisterScreen } from "../screens/RegisterScreen";
 import { LegalScreen } from "../screens/LegalScreen";
+import { PreferencesOnboardingScreen } from "../screens/PreferencesOnboardingScreen";
+import { useAuth } from "../context/AuthContext";
 
 type MainTabParamList = {
   Home: undefined;
@@ -24,6 +27,7 @@ type RootStackParamList = {
   MainTabs: NavigatorScreenParams<MainTabParamList> | undefined;
   Login: undefined;
   Register: undefined;
+  PreferencesOnboarding: { mode?: "onboarding" | "edit" } | undefined;
   Legal: undefined;
   PrivacyPolicy: { initialTab?: "privacy" };
   TermsOfService: { initialTab?: "terms" };
@@ -31,6 +35,7 @@ type RootStackParamList = {
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
+const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
 const MainTabs: React.FC = () => {
   return (
@@ -72,6 +77,26 @@ const MainTabs: React.FC = () => {
 };
 
 export const RootNavigator: React.FC = () => {
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (isLoading || !user?.needs_preferences_onboarding) return;
+    if (!navigationRef.isReady()) return;
+
+    const currentRoute = navigationRef.getCurrentRoute()?.name;
+    if (currentRoute !== "PreferencesOnboarding") {
+      navigationRef.reset({
+        index: 0,
+        routes: [
+          {
+            name: "PreferencesOnboarding",
+            params: { mode: "onboarding" },
+          },
+        ],
+      });
+    }
+  }, [isLoading, user?.id, user?.needs_preferences_onboarding]);
+
   const linking: LinkingOptions<RootStackParamList> = {
     prefixes: [],
     config: {
@@ -85,6 +110,7 @@ export const RootNavigator: React.FC = () => {
         },
         Login: "login",
         Register: "register",
+        PreferencesOnboarding: "preferences-onboarding",
         Legal: "legal",
         PrivacyPolicy: "privacy-policy",
         TermsOfService: "terms-of-service",
@@ -93,11 +119,15 @@ export const RootNavigator: React.FC = () => {
   };
 
   return (
-    <NavigationContainer linking={linking}>
+    <NavigationContainer ref={navigationRef} linking={linking}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="MainTabs" component={MainTabs} />
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
+        <Stack.Screen
+          name="PreferencesOnboarding"
+          component={PreferencesOnboardingScreen}
+        />
         <Stack.Screen name="Legal" component={LegalScreen} />
         <Stack.Screen
           name="PrivacyPolicy"

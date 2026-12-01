@@ -1,5 +1,15 @@
 import { ImageSourcePropType } from "react-native";
 
+export interface TravelPreferences {
+  preferred_provinces: string[];
+  preferred_place_types: string[];
+  preferred_themes: string[];
+  preferred_companion?: string | null;
+  travel_pace?: string | null;
+  budget_range?: string | null;
+  notes?: string | null;
+}
+
 export interface User {
   id: number;
   username: string;
@@ -12,6 +22,9 @@ export interface User {
   address?: string | null;
   account_status?: string;
   avatar_url?: string | null;
+  travel_preferences?: TravelPreferences | null;
+  preferences_completed_at?: string | null;
+  needs_preferences_onboarding?: boolean;
 }
 
 export interface CarouselSlide {
@@ -36,6 +49,9 @@ export interface PlannerOptions {
   places: string[];
   counts: string[];
   genders: string[];
+  themes?: string[];
+  paces?: string[];
+  budget_ranges?: string[];
 }
 
 export interface PlannerCatalog {

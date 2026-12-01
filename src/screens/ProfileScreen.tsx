@@ -339,6 +339,88 @@ export const ProfileScreen: React.FC = () => {
           </View>
         </View>
 
+        {/* Travel Preferences */}
+        <View className="mb-4 rounded-2xl bg-white p-5 shadow-sm">
+          <View className="mb-3 flex-row items-center justify-between">
+            <Text className="text-base font-bold text-ink">
+              Travel Preferences
+            </Text>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate("PreferencesOnboarding", { mode: "edit" })
+              }
+              className="rounded-full bg-auth-surface px-3 py-1.5"
+            >
+              <Text className="text-xs font-bold text-primary">
+                {user.travel_preferences ? "Edit" : "Set Up"}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {user.travel_preferences ? (
+            <View className="gap-2.5">
+              <InfoRow
+                label="Preferred Places"
+                value={
+                  user.travel_preferences.preferred_provinces?.join(", ") ||
+                  "Not set"
+                }
+              />
+              <InfoRow
+                label="Themes"
+                value={
+                  user.travel_preferences.preferred_themes?.join(", ") ||
+                  "Not set"
+                }
+              />
+              {!!user.travel_preferences.preferred_place_types?.length && (
+                <InfoRow
+                  label="Place Types"
+                  value={user.travel_preferences.preferred_place_types.join(", ")}
+                />
+              )}
+              {!!user.travel_preferences.preferred_companion && (
+                <InfoRow
+                  label="Usual Group"
+                  value={user.travel_preferences.preferred_companion}
+                />
+              )}
+              {!!user.travel_preferences.travel_pace && (
+                <InfoRow
+                  label="Travel Pace"
+                  value={user.travel_preferences.travel_pace}
+                />
+              )}
+              {!!user.travel_preferences.budget_range && (
+                <InfoRow
+                  label="Budget Range"
+                  value={user.travel_preferences.budget_range}
+                />
+              )}
+              {!!user.travel_preferences.notes && (
+                <InfoRow label="Notes" value={user.travel_preferences.notes} />
+              )}
+            </View>
+          ) : (
+            <View>
+              <Text className="text-xs leading-5 text-slate-500">
+                Tell GALA.ai your favorite destinations, travel themes, and pace
+                to pre-fill your trip planner and tailor recommendations.
+              </Text>
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("PreferencesOnboarding", { mode: "edit" })
+                }
+                className="mt-3 items-center rounded-xl bg-primary py-3"
+              >
+                <Text className="text-xs font-bold text-white">
+                  Fill Up Travel Preferences
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
+
         {/* Saved Places Calendar List */}
         <View className="mb-8 rounded-2xl bg-white p-5 shadow-sm">
           <Text className="mb-3 text-base font-bold text-ink">

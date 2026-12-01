@@ -7,6 +7,7 @@ import {
   PlannerOptions,
   RecommendedPlace,
   SavedPlace,
+  TravelPreferences,
   TrendingPlace,
   User,
 } from "../types";
@@ -226,6 +227,21 @@ export const profileApi = {
     const { data } = await apiClient.post<{ user: User }>(
       "/profile/avatar",
       formData
+    );
+    return normalizeUser(data.user);
+  },
+
+  updatePreferences: async (payload: TravelPreferences): Promise<User> => {
+    const { data } = await apiClient.put<{ user: User }>(
+      "/preferences",
+      payload
+    );
+    return normalizeUser(data.user);
+  },
+
+  skipPreferences: async (): Promise<User> => {
+    const { data } = await apiClient.post<{ user: User }>(
+      "/preferences/skip"
     );
     return normalizeUser(data.user);
   },

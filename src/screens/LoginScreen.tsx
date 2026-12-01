@@ -64,8 +64,20 @@ export const LoginScreen: React.FC = () => {
 
     setSubmitting(true);
     try {
-      await signIn({ email: email.trim(), password });
-      navigation.navigate("MainTabs");
+      const loggedUser = await signIn({ email: email.trim(), password });
+      if (loggedUser.needs_preferences_onboarding) {
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: "PreferencesOnboarding",
+              params: { mode: "onboarding" },
+            },
+          ],
+        });
+      } else {
+        navigation.navigate("MainTabs");
+      }
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ||
@@ -106,8 +118,20 @@ export const LoginScreen: React.FC = () => {
         return;
       }
 
-      await signInWithGoogle(idToken);
-      navigation.navigate("MainTabs");
+      const loggedUser = await signInWithGoogle(idToken);
+      if (loggedUser.needs_preferences_onboarding) {
+        navigation.reset({
+          index: 0,
+          routes: [
+            {
+              name: "PreferencesOnboarding",
+              params: { mode: "onboarding" },
+            },
+          ],
+        });
+      } else {
+        navigation.navigate("MainTabs");
+      }
     } catch (err: any) {
       setError(
         err?.response?.data?.message || "Google sign-in failed. Please try again."
