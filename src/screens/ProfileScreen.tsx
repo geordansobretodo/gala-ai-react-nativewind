@@ -356,6 +356,15 @@ export const ProfileScreen: React.FC = () => {
             </View>
           )}
         </View>
+
+        <TouchableOpacity
+          onPress={() => navigation.navigate("Legal")}
+          className="mb-8 items-center rounded-xl border border-slate-200 bg-white px-5 py-3"
+        >
+          <Text className="text-xs font-bold text-primary">
+            Privacy Policy & Terms of Service
+          </Text>
+        </TouchableOpacity>
         </PageContainer>
       </ScrollView>
 

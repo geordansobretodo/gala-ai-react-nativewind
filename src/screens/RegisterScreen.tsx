@@ -43,6 +43,7 @@ export const RegisterScreen: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   useEffect(() => {
     plannerApi
@@ -60,6 +61,11 @@ export const RegisterScreen: React.FC = () => {
 
   const handleRegister = async () => {
     setError(null);
+
+    if (!acceptedTerms) {
+      setError("Please read and accept the Privacy Policy and Terms of Service.");
+      return;
+    }
 
     if (
       !username.trim() ||
@@ -249,6 +255,29 @@ export const RegisterScreen: React.FC = () => {
                 <Text className="text-sm font-bold text-white">Sign up</Text>
               )}
             </TouchableOpacity>
+
+            <View className="mt-4 flex-row items-start">
+              <TouchableOpacity
+                onPress={() => setAcceptedTerms((current) => !current)}
+                className="mr-2 mt-0.5"
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: acceptedTerms }}
+              >
+                <Ionicons
+                  name={acceptedTerms ? "checkbox" : "square-outline"}
+                  size={20}
+                  color="#13357B"
+                />
+              </TouchableOpacity>
+              <Text className="flex-1 text-xs leading-5 text-slate-600">
+                I agree to the{" "}
+              </Text>
+              <TouchableOpacity onPress={() => navigation.navigate("Legal")}>
+                <Text className="text-xs font-bold leading-5 text-primary">
+                  Privacy Policy and Terms of Service
+                </Text>
+              </TouchableOpacity>
+            </View>
 
             <View className="mt-5 flex-row justify-center gap-1">
               <Text className="text-sm text-slate-700">
