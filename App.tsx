@@ -9,7 +9,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <StatusBar/>
+        <StatusBar style="light"/>
         <RootNavigator />
       </AuthProvider>
     </SafeAreaProvider>
