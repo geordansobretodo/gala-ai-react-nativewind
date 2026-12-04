@@ -49,9 +49,9 @@ export interface PlannerOptions {
   places: string[];
   counts: string[];
   genders: string[];
-  themes?: string[];
-  paces?: string[];
-  budget_ranges?: string[];
+  themes: string[];
+  paces: string[];
+  budget_ranges: string[];
 }
 
 export interface PlannerCatalog {

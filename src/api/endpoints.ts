@@ -33,6 +33,12 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface PreferencesResponse {
+  preferences: TravelPreferences | null;
+  preferences_completed_at: string | null;
+  needs_preferences_onboarding: boolean;
+}
+
 function normalizeUser(user: User): User {
   return {
     ...user,
@@ -185,7 +191,7 @@ export const placesApi = {
   },
 };
 
-// --- Profile ---
+// --- Profile & Travel Preferences ---
 export const profileApi = {
   updateAccount: async (payload: {
     username: string;
@@ -231,16 +237,33 @@ export const profileApi = {
     return normalizeUser(data.user);
   },
 
-  updatePreferences: async (payload: TravelPreferences): Promise<User> => {
-    const { data } = await apiClient.put<{ user: User }>(
-      "/preferences",
-      payload
-    );
-    return normalizeUser(data.user);
+  getPreferences: async (): Promise<PreferencesResponse> => {
+    const { data } = await apiClient.get<
+      PreferencesResponse & { status: string }
+    >("/preferences");
+    return {
+      preferences: data.preferences ?? null,
+      preferences_completed_at: data.preferences_completed_at ?? null,
+      needs_preferences_onboarding: Boolean(data.needs_preferences_onboarding),
+    };
+  },
+
+  updatePreferences: async (
+    payload: TravelPreferences
+  ): Promise<{ user: User; preferences: TravelPreferences }> => {
+    const { data } = await apiClient.put<{
+      status: string;
+      user: User;
+      preferences: TravelPreferences;
+    }>("/preferences", payload);
+    return {
+      user: normalizeUser(data.user),
+      preferences: data.preferences,
+    };
   },
 
   skipPreferences: async (): Promise<User> => {
-    const { data } = await apiClient.post<{ user: User }>(
+    const { data } = await apiClient.post<{ status: string; user: User }>(
       "/preferences/skip"
     );
     return normalizeUser(data.user);
