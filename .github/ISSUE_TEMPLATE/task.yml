@@ -1,8 +1,25 @@
 name: Task / Feature
-description: Create a backlog or sprint task for GALA.ai
+description: Create a backlog or sprint task for the GALA.ai Expo / React Native app
 title: "[Task]: "
 labels: ["task"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ### GALA.ai Frontend Task / Feature
+        Fill out the **Kanban metadata** below so this card lands in `Backlog` ready for triage.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Classification
+      description: Select **Feature** for net-new UI/flows, or **Task** for API wiring, types, testing, and docs.
+      options:
+        - Task
+        - Feature
+    validations:
+      required: true
+
   - type: dropdown
     id: priority
     attributes:
@@ -21,9 +38,8 @@ body:
       label: Team Role
       options:
         - Project Lead
-        - Backend Dev
         - Mobile Dev
-        - QA / DevOps
+        - QA / Release
     validations:
       required: true
 
@@ -32,21 +48,27 @@ body:
     attributes:
       label: Area
       options:
-        - Auth / Sanctum / Google OAuth
-        - Home & Dynamic Content
-        - AI Trip Planner & Recommendations
-        - Travel Preferences & Profile
+        - Auth / Google OAuth / SecureStore
+        - HomeScreen & Carousel
+        - TripPlannerScreen (5-Step Wizard)
+        - Travel Preferences & ProfileScreen
         - Saved Places / Calendar
-        - CI / DevOps / Docs
+        - Navigation / Legal / Docs
     validations:
       required: true
 
   - type: textarea
     id: summary
     attributes:
-      label: Summary
-      description: What needs to be built, wired, or fixed?
-      placeholder: e.g., Register POST /api/auth/google in routes/api.php and verify GoogleAuthTest passes.
+      label: Summary & Steps
+      description: Describe **what** needs to be built or verified. Markdown (`###`, `**bold**`, `-`) is supported.
+      value: |
+        ### Summary
+        Describe the goal here.
+
+        ### Steps / Verification
+        1. 
+        2. 
     validations:
       required: true
 
@@ -54,16 +76,20 @@ body:
     id: acceptance_criteria
     attributes:
       label: Acceptance Criteria
-      description: Checklist of what must be true before moving this card to Done.
+      description: Edit the `- [ ]` checklist items for this specific task.
       value: |
-        - [ ] Implementation matches API contract / UI spec
-        - [ ] Tests or typecheck pass (`php artisan test` / `npx tsc --noEmit`)
+        - [ ] UI and types match Laravel API contract
+        - [ ] `npx tsc --noEmit` and `npx expo-doctor` pass
+        - [ ] Verified on Expo Web and mobile target
         - [ ] Reviewed by Project Lead
     validations:
       required: true
 
-  - type: input
+  - type: textarea
     id: related_files
     attributes:
-      label: Related Files / Endpoints (Optional)
-      placeholder: e.g., routes/api.php, src/api/endpoints.ts
+      label: Related Files (Optional)
+      description: List relevant paths using bullet points and `` `backticks` ``.
+      value: |
+        - `src/types/index.ts`
+        - `src/api/endpoints.ts`
