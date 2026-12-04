@@ -1,8 +1,14 @@
 name: Bug Report
-description: Report a bug in the Laravel API or Expo/React Native app
+description: Report a bug in the GALA.ai Expo / React Native app
 title: "[Bug]: "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ### GALA.ai Frontend Bug Report
+        Include **reproduction steps** and **expected vs. actual behavior** so the team can triage it quickly.
+
   - type: dropdown
     id: priority
     attributes:
@@ -20,11 +26,10 @@ body:
     attributes:
       label: Environment / Platform
       options:
-        - Laravel API (Local)
-        - Laravel API (Staging / Production)
-        - Expo Web
+        - Expo Web (Vercel / Local)
         - Expo Go / iOS
         - Expo Go / Android
+        - Development Build (iOS / Android)
     validations:
       required: true
 
@@ -32,10 +37,11 @@ body:
     id: steps
     attributes:
       label: Steps to Reproduce
-      placeholder: |
-        1. Open...
-        2. Tap / Send request to...
-        3. Observe error...
+      description: Keep numbered steps clear so anyone on the team can reproduce the issue.
+      value: |
+        1. 
+        2. 
+        3. 
     validations:
       required: true
 
@@ -43,12 +49,35 @@ body:
     id: expected_vs_actual
     attributes:
       label: Expected vs. Actual Behavior
-      placeholder: Expected 200 OK with Sanctum token, got 404 Not Found.
+      description: State both what **should** happen and what **actually** happened.
+      value: |
+        - **Expected:** 
+        - **Actual:** 
     validations:
       required: true
 
   - type: textarea
-    id: logs
+    id: acceptance_criteria
     attributes:
-      label: Logs / Screenshots (Optional)
-      render: shell
+      label: Fix Checklist
+      description: Criteria required before moving this bug to **Done**.
+      value: |
+        - [ ] Root cause fixed
+        - [ ] `npx tsc --noEmit` passes
+        - [ ] Verified on affected platform (Web / iOS / Android)
+    validations:
+      required: true
+
+  - type: textarea
+    id: related_files_and_logs
+    attributes:
+      label: Related Files & Logs (Optional)
+      description: Add affected screens/modules or paste Metro/console errors inside a code block.
+      value: |
+        ### Related Files
+        - `src/screens/`
+
+        ### Console / Network Logs
+        ```text
+
+        ```
