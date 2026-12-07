@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { setOnUnauthorized } from "../api/client";
 import {
   clearAuthToken,
   getAuthToken,
@@ -41,6 +42,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isDemoMode, setIsDemoMode] = useState(false);
 
   useEffect(() => {
+    setOnUnauthorized(() => {
+      setIsDemoMode(false);
+      setUser(null);
+    });
+
     const restoreSession = async () => {
       try {
         const token = await getAuthToken();
@@ -55,6 +61,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     };
     restoreSession();
+
+    return () => {
+      setOnUnauthorized(null);
+    };
   }, []);
 
   const signIn = async (payload: LoginPayload): Promise<User> => {

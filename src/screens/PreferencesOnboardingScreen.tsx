@@ -245,7 +245,7 @@ export const PreferencesOnboardingScreen: React.FC<{ route?: any }> = ({
 
     setSaving(true);
     try {
-      const updatedUser = await profileApi.updatePreferences(payload);
+      const { user: updatedUser } = await profileApi.updatePreferences(payload);
       setUser(updatedUser);
       finishNavigation();
     } catch (err: any) {

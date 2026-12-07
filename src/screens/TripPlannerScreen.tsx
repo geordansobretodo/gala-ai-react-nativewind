@@ -279,11 +279,18 @@ export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
   };
 
   const openInMaps = (item: RecommendedPlace) => {
+    const lat = Number(item.lat);
+    const lng = Number(item.lng);
     const query = encodeURIComponent(
       `${item.name} ${item.address || item.location || form.province}`
     );
-    const url =
-      item.link || `https://www.google.com/maps/search/?api=1&query=${query}`;
+    const coordinateUrl =
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      (lat !== 0 || lng !== 0)
+        ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`
+        : `https://www.openstreetmap.org/search?query=${query}`;
+    const url = item.link || coordinateUrl;
     Linking.openURL(url);
   };
 
@@ -879,12 +886,14 @@ export const TripPlannerScreen: React.FC<{ route?: any }> = ({ route }) => {
 
                 <View className="flex-row gap-2.5">
                   <TouchableOpacity
+                    accessibilityRole="button"
+                    accessibilityLabel="Open in OpenStreetMap"
                     onPress={() => openInMaps(item)}
                     className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl border border-primary py-2.5"
                   >
                     <Ionicons name="map-outline" size={16} color="#13357B" />
                     <Text className="text-xs font-bold text-primary">
-                      Open Maps
+                      OpenStreetMap
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
